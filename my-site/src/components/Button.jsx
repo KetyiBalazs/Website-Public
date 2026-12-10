@@ -1,8 +1,13 @@
 import { Link } from 'react-router-dom'
 
 const variants = {
-  primary:
-    'border-transparent bg-[var(--bg-icon)] text-[var(--text)] hover:bg-[var(--bg-icon-hover)]',
+  primary: [
+    'border-transparent bg-[var(--bg-icon)] text-[var(--text)]',
+    'hover:bg-[var(--bg-icon-hover)]',
+    'active:bg-[var(--text)] active:text-[var(--page)]!',
+    'disabled:bg-[var(--bg-icon)] disabled:text-[var(--text-muted)]! disabled:pointer-events-none',
+    'aria-disabled:bg-[var(--bg-icon)] aria-disabled:text-[var(--text-muted)]! aria-disabled:pointer-events-none',
+  ].join(' '),
   secondary:
     'border border-[var(--border-divider)] bg-transparent text-[var(--text)] hover:border-[var(--text-muted)]',
   red: 'border-transparent bg-[var(--button-red)] text-[var(--button-ref-text)]! hover:bg-[var(--button-red-hover)]',
@@ -67,9 +72,18 @@ function SubstackIcon() {
   )
 }
 
-export default function Button({ children, href, to, variant = 'primary', icon, ...props }) {
+export default function Button({
+  children,
+  href,
+  to,
+  variant = 'primary',
+  icon,
+  disabled = false,
+  onClick,
+  ...props
+}) {
   const className = [
-    'inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-[length:var(--font-14)] leading-[var(--font-22)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
+    'inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-[length:var(--font-14)] leading-[var(--font-22)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]',
     variants[variant],
   ].join(' ')
 
@@ -82,7 +96,20 @@ export default function Button({ children, href, to, variant = 'primary', icon, 
 
   if (to) {
     return (
-      <Link to={to} className={className} {...props}>
+      <Link
+        to={to}
+        className={className}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        onClick={(event) => {
+          if (disabled) {
+            event.preventDefault()
+            return
+          }
+          onClick?.(event)
+        }}
+        {...props}
+      >
         {content}
       </Link>
     )
@@ -90,14 +117,27 @@ export default function Button({ children, href, to, variant = 'primary', icon, 
 
   if (href) {
     return (
-      <a href={href} className={className} {...props}>
+      <a
+        href={disabled ? undefined : href}
+        className={className}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        onClick={(event) => {
+          if (disabled) {
+            event.preventDefault()
+            return
+          }
+          onClick?.(event)
+        }}
+        {...props}
+      >
         {content}
       </a>
     )
   }
 
   return (
-    <button type="button" className={className} {...props}>
+    <button type="button" className={className} disabled={disabled} onClick={onClick} {...props}>
       {content}
     </button>
   )

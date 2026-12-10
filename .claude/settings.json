@@ -30,7 +30,8 @@
           {
             "type": "command",
             "command": "npx --yes --prefer-offline @grum-os/cli@latest hook claude-stop",
-            "timeout": 120
+            "timeout": 120,
+            "statusMessage": "Grum is checking for design drift"
           }
         ]
       }
