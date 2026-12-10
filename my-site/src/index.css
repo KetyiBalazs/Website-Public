@@ -36,6 +36,9 @@
   --button-bg: #fff;
   --button-bg-hover: #f0f0f0;
   --button-text: #0a0a0a;
+  --button-red: #ff0000;
+  --button-red-hover: #cc0000;
+  --button-ref-text: #fff;
   --image-placeholder: #171717;
 
   color-scheme: dark;
@@ -55,6 +58,9 @@
   --button-bg: #0a0a0a;
   --button-bg-hover: #262626;
   --button-text: #fff;
+  --button-red: #ff0000;
+  --button-red-hover: #cc0000;
+  --button-ref-text: #fff;
   --image-placeholder: #171717;
 
   color-scheme: light;
