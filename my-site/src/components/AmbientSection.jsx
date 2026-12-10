@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 const VIDEOS = [
   {
     title: 'Budapest',
@@ -54,7 +56,9 @@ export default function AmbientSection() {
   return (
     <section aria-labelledby="build-title" className="pt-[56px] pb-[32px]">
       <h2 id="build-title" className="flex flex-wrap items-baseline gap-2 font-normal">
-        <span className="font-medium text-[var(--text)]">Build in public</span>
+        <Link to="/test" className="font-medium text-[var(--text)]">
+          Build in public
+        </Link>
         <span className="text-[var(--text-muted)]" aria-hidden="true">
           ·
         </span>
