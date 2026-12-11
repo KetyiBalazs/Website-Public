@@ -10,7 +10,6 @@ const variants = {
   ].join(' '),
   secondary:
     'border border-[var(--border-divider)] bg-transparent text-[var(--text)] hover:border-[var(--text-muted)]',
-  red: 'border-transparent bg-[var(--button-red)] text-[var(--button-ref-text)]! hover:bg-[var(--button-red-hover)]',
 }
 
 function PlaceholderIcon({ shape }) {

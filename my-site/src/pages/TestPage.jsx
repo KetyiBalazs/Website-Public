@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import Button from '../components/Button'
+import SpecialRed from '../components/SpecialRed'
 import PageContainer from '../components/PageContainer'
 
 export default function TestPage() {
@@ -16,9 +16,7 @@ export default function TestPage() {
         </div>
         <h1 className="font-medium text-[var(--text)]">Test</h1>
         <div className="mt-[32px] flex flex-col gap-[16px]">
-          <Button to="/essays" variant="red">
-            Essays
-          </Button>
+          <SpecialRed to="/essays">Essays</SpecialRed>
           <input
             type="text"
             name="name"
