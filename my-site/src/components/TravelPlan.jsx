@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 const PAST = [
+  { when: 'December', place: 'Tokyo, JP' },
   { when: 'October', place: 'Budapest, HU' },
   { when: 'July', place: 'San Francisco, US' },
   { when: 'May', place: 'Hanoi, VN' },
@@ -10,10 +11,9 @@ const PAST = [
   { when: 'January', place: 'San Francisco, US' },
 ]
 
-const NOW = [{ place: 'Ho Chi Minh, VN', current: true }]
+const NOW = [{ place: 'Okinawa, JP', current: true }]
 
 const NEXT = [
-  { when: 'December', place: 'Tokyo, JP' },
   { when: 'February 2027', place: 'San Francisco, US' },
   { when: 'June 2027', place: 'Seoul, KR' },
 ]
