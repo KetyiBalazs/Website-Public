@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 const PAST = [
   { when: 'December', place: 'Tokyo, JP' },
+  { when: 'November', place: 'Ho Chi Minh, VN' },
   { when: 'October', place: 'Budapest, HU' },
   { when: 'July', place: 'San Francisco, US' },
   { when: 'May', place: 'Hanoi, VN' },
